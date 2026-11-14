@@ -1509,28 +1509,44 @@
 
     /* TABLET & MOBILE NAVIGATION BREAKPOINT (<= 992px) */
     @media (max-width: 992px) {
-      .mobile-menu-toggle {
-        display: flex;
+            .mobile-menu-toggle {
+        display: flex !important;
       }
       .desktop-join-btn {
         display: inline-flex !important;
-        font-size: 0.75rem;
-        padding: 0.35rem 0.75rem;
-        white-space: nowrap;
-        font-weight: 700;
-        margin-left: auto;
+        font-size: 0.8125rem !important;
+        padding: 0.45rem 1rem !important;
+        white-space: nowrap !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.03em !important;
+        margin-left: auto !important;
+        background: linear-gradient(135deg, #EA580C, #C2410C) !important;
+        color: #FFFFFF !important;
+        border-radius: 9999px !important;
+        box-shadow: 0 2px 8px rgba(234, 88, 12, 0.4) !important;
+        text-decoration: none !important;
+        align-items: center !important;
+        gap: 0.35rem !important;
       }
       .mobile-join-item {
-        display: block;
-        margin-top: 0.5rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid var(--border-subtle, #E2E8F0);
+        display: block !important;
+        margin-top: 0.75rem !important;
+        padding-top: 0.75rem !important;
+        border-top: 1.5px solid var(--border-subtle, #E2E8F0) !important;
       }
       .mobile-btn-join {
+        display: flex !important;
         width: 100% !important;
         justify-content: center !important;
-        padding: 0.75rem 1rem !important;
-        font-size: 0.9375rem !important;
+        align-items: center !important;
+        padding: 0.85rem 1.25rem !important;
+        font-size: 1rem !important;
+        font-weight: 800 !important;
+        background: linear-gradient(135deg, #EA580C, #C2410C) !important;
+        color: #FFFFFF !important;
+        border-radius: var(--radius-md, 8px) !important;
+        box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35) !important;
+        text-decoration: none !important;
       }
       .nav-inner-row {
         position: relative;
@@ -2428,6 +2444,16 @@
     });
   
     /* Responsive Mobile Navigation Toggle Handler */
+        function closeMobileNav() {
+      const toggle = document.getElementById('mobileMenuToggle');
+      const menu = document.getElementById('navLinksMenu');
+      if (toggle && menu) {
+        toggle.classList.remove('is-open');
+        menu.classList.remove('is-active');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+
     function toggleMobileNav() {
       const toggle = document.getElementById('mobileMenuToggle');
       const menu = document.getElementById('navLinksMenu');
@@ -2453,24 +2479,44 @@
   <script>
   (function() {
     function routeJoinButtons() {
-      var isJoinPage = window.location.pathname.endsWith('join.html') || window.location.pathname.endsWith('/join');
-      document.querySelectorAll('a.btn-join-us, a.btn-hero-accent, a.mobile-btn-join').forEach(function(btn) {
+      var isJoinPage = window.location.pathname.endsWith('join.html') || 
+                       window.location.pathname.endsWith('/join') || 
+                       window.location.pathname.endsWith('join');
+
+      document.querySelectorAll('a.btn-join-us, a.btn-hero-accent, a.mobile-btn-join, a.desktop-join-btn, a[href*="join.html"], a[href*="shiksha-sopan.org/join"]').forEach(function(btn) {
         if (isJoinPage) {
           btn.setAttribute('href', '#joinForm');
           btn.onclick = function(e) {
             e.preventDefault();
+            if (typeof closeMobileNav === 'function') closeMobileNav();
             var target = document.getElementById('joinForm');
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              var inp = document.getElementById('fullName');
+              if (inp) setTimeout(function() { inp.focus(); }, 400);
+            }
           };
         } else {
           btn.setAttribute('href', 'join.html');
           btn.onclick = function(e) {
             e.preventDefault();
+            if (typeof closeMobileNav === 'function') closeMobileNav();
             window.location.href = 'join.html';
           };
         }
       });
+
+      // Auto-close mobile drawer when any link is tapped
+      var mobileNav = document.getElementById('navLinksMenu');
+      if (mobileNav) {
+        mobileNav.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            if (typeof closeMobileNav === 'function') closeMobileNav();
+          });
+        });
+      }
     }
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', routeJoinButtons);
     } else {
