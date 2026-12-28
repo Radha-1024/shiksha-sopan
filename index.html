@@ -394,8 +394,8 @@
       position: absolute;
       inset: 0;
       background-image: 
-        radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 82% 75%, rgba(254, 240, 138, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(254, 240, 138, 0.18) 0%, transparent 45%),
         linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
@@ -403,14 +403,128 @@
       z-index: 1;
     }
 
+    .hero-physics-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .hero-content-inner {
       position: relative;
       z-index: 2;
-      max-width: 1100px;
+      width: 100%;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    .hero-split-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      align-items: center;
+      gap: 2rem;
+      text-align: left;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-copy-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-stage-col {
+      position: relative;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .hero-model-badge {
+      pointer-events: auto;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(11, 37, 69, 0.56);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(11, 37, 69, 0.35);
+      min-width: 245px;
+      text-align: left;
+    }
+
+    .hero-model-badge-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+    }
+
+    .hero-model-live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-model-live-dot::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00E5FF;
+      box-shadow: 0 0 8px #00E5FF;
+      animation: pulseLiveDot 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseLiveDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .hero-model-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .hero-model-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-model-dot-btn {
+      width: 18px;
+      height: 5px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+
+    .hero-model-dot-btn.active {
+      width: 30px;
+      background: linear-gradient(90deg, #00E5FF, #FEF08A);
     }
 
     .hero-tag-pill {
@@ -428,35 +542,42 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #FFFFFF;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
       box-shadow: 0 4px 18px rgba(2, 132, 199, 0.35);
     }
 
     .hero-headline-title {
-      font-size: clamp(2.2rem, 5.2vw, 4rem);
+      font-size: clamp(2.1rem, 4.4vw, 3.65rem);
       font-weight: 900;
       line-height: 1.15;
       letter-spacing: -0.025em;
       color: #FFFFFF;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
       text-shadow: 0 3px 20px rgba(3, 105, 161, 0.9), 0 2px 8px rgba(11, 25, 44, 0.7);
     }
 
     .hero-title-highlight {
+      display: inline-block;
       background: linear-gradient(135deg, #FFFFFF 0%, #E0F2FE 40%, #FEF08A 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .hero-title-highlight.is-switching {
+      opacity: 0;
+      transform: translateY(8px);
     }
 
     .hero-lead-text {
-      font-size: clamp(1rem, 1.8vw, 1.25rem);
-      line-height: 1.75;
+      font-size: clamp(0.98rem, 1.55vw, 1.16rem);
+      line-height: 1.72;
       color: #FFFFFF;
-      max-width: 860px;
-      margin: 0 auto 2.25rem;
-      padding: 0.95rem 1.75rem;
-      background: rgba(3, 105, 161, 0.45);
+      max-width: 720px;
+      margin: 0 0 1.85rem;
+      padding: 0.95rem 1.5rem;
+      background: rgba(3, 105, 161, 0.48);
       border: 1.5px solid rgba(255, 255, 255, 0.35);
       border-radius: var(--radius-md);
       backdrop-filter: blur(12px);
@@ -472,10 +593,10 @@
     .hero-cta-group {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 1.15rem;
+      justify-content: flex-start;
+      gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 2.5rem;
+      margin-bottom: 0;
     }
 
     .btn-hero-primary {
@@ -624,12 +745,37 @@
       60% { transform: translateY(3px); }
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
+      .hero-split-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.5rem;
+        margin-bottom: 1.75rem;
+      }
+      .hero-copy-col {
+        align-items: center;
+      }
+      .hero-lead-text {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-cta-group {
+        justify-content: center;
+      }
+      .hero-stage-col {
+        min-height: 270px;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      .hero-model-badge {
+        align-items: center;
+        text-align: center;
+      }
       .hero-stats-bento {
         grid-template-columns: repeat(2, 1fr);
       }
       .hero-fullscreen {
-        padding: 4rem 1.25rem 2.5rem;
+        padding: 3.5rem 1.25rem 2.5rem;
       }
     }
 
@@ -2459,33 +2605,52 @@
   </nav>
 
   <!-- =======================================================================
-       4. FULL-SCREEN HERO SECTION (STUDENTS PERFORMING EXPERIMENTS + BLUE OVERLAY)
+       4. FULL-SCREEN HERO SECTION (STUDENTS PERFORMING EXPERIMENTS + BLUE OVERLAY + LIVE AUTO-CYCLING PHYSICS MODELS)
        ======================================================================= -->
-  <section class="hero-fullscreen" aria-label="Welcome to Shiksha Sopan">
+  <section class="hero-fullscreen" id="heroFullscreen" aria-label="Welcome to Shiksha Sopan">
+    <canvas id="heroPhysicsCanvas" class="hero-physics-canvas" aria-hidden="true"></canvas>
     <div class="hero-content-inner">
-      <div class="hero-tag-pill">
-        
-        <span data-i18n="heroBadge">INITIATIVE BY IIT KANPUR FACULTY & STUDENTS • ESTD. 2001</span>
-      </div>
+      <div class="hero-split-grid">
+        <div class="hero-copy-col">
+          <div class="hero-tag-pill">
+            <span data-i18n="heroBadge">INITIATIVE BY IIT KANPUR FACULTY & STUDENTS • ESTD. 2001</span>
+          </div>
 
-      <h1 class="hero-headline-title" data-i18n="heroTitle">
-        SPARKING CURIOSITY <span class="hero-title-highlight">THROUGH HANDS-ON PHYSICS</span> & STEM EDUCATION
-      </h1>
+          <h1 class="hero-headline-title" data-i18n="heroTitle">
+            SPARKING CURIOSITY <span id="heroMorphPhrase" class="hero-title-highlight">THROUGH WAVE SUPERPOSITION</span> &amp; STEM EDUCATION
+          </h1>
 
-      <p class="hero-lead-text" data-i18n="heroSubtitle">
-        Empowering rural and underprivileged children through experiential physics demonstrations, ethical values (<em>Sanskar</em>), and self-reliance (<em>Swavalamban</em>). Conceived and mentored by <strong>Prof. H.C. Verma</strong> and the IIT Kanpur community.
-      </p>
+          <p class="hero-lead-text" data-i18n="heroSubtitle">
+            Empowering rural and underprivileged children through experiential physics demonstrations, ethical values (<em>Sanskar</em>), and self-reliance (<em>Swavalamban</em>). Conceived and mentored by <strong>Prof. H.C. Verma</strong> and the IIT Kanpur community.
+          </p>
 
-      <div class="hero-cta-group">
-        <a href="#physics-workbench" class="btn-hero-primary" data-i18n="heroBtnWorkbench">
-           Explore Physics Lab ↓
-        </a>
-        <a href="#naest-section" class="btn-hero-secondary" data-i18n="heroBtnNaest">
-           NAEST 2025 →
-        </a>
-        <a href="join.html" onclick="window.location.href='join.html'; return false;" class="btn-hero-accent" data-i18n="heroBtnJoin">
-           Join Us →
-        </a>
+          <div class="hero-cta-group">
+            <a href="#physics-workbench" class="btn-hero-primary" data-i18n="heroBtnWorkbench">
+               Explore Physics Lab ↓
+            </a>
+            <a href="#naest-section" class="btn-hero-secondary" data-i18n="heroBtnNaest">
+               NAEST 2025 →
+            </a>
+            <a href="join.html" onclick="window.location.href='join.html'; return false;" class="btn-hero-accent" data-i18n="heroBtnJoin">
+               Join Us →
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stage-col" id="heroStageCol">
+          <div class="hero-model-badge" aria-live="polite">
+            <div class="hero-model-badge-top">
+              <span class="hero-model-live-dot" id="heroModelCounter">LIVE MODEL 1 / 4</span>
+              <div class="hero-model-dots" role="tablist" aria-label="Physics hero animations">
+                <button type="button" class="hero-model-dot-btn active" data-model-idx="0" aria-label="Wave Oscilloscope Model"></button>
+                <button type="button" class="hero-model-dot-btn" data-model-idx="1" aria-label="Faraday Induction Model"></button>
+                <button type="button" class="hero-model-dot-btn" data-model-idx="2" aria-label="Pendulum Wave Model"></button>
+                <button type="button" class="hero-model-dot-btn" data-model-idx="3" aria-label="Quantum Orbit and Optics Model"></button>
+              </div>
+            </div>
+            <div class="hero-model-name" id="heroModelLabel">Wave Oscilloscope &amp; Superposition</div>
+          </div>
+        </div>
       </div>
 
       <!-- Glassmorphic Highlights Bento Grid -->
@@ -3095,7 +3260,7 @@
         joinText: "Join the Community of Volunteers, Teachers, and Rural STEM Innovators",
         joinUsLink: "Join Us",
         heroBadge: "INITIATIVE BY IIT KANPUR FACULTY & STUDENTS • ESTD. 2001",
-        heroTitle: "SPARKING CURIOSITY <span class=\"hero-title-highlight\">THROUGH HANDS-ON PHYSICS</span> & STEM EDUCATION",
+        heroTitle: "SPARKING CURIOSITY <span id=\"heroMorphPhrase\" class=\"hero-title-highlight\">THROUGH WAVE SUPERPOSITION</span> &amp; STEM EDUCATION",
         heroSubtitle: "Empowering rural and underprivileged children through experiential physics demonstrations, ethical values (<em>Sanskar</em>), and self-reliance (<em>Swavalamban</em>). Conceived and mentored by <strong>Prof. H.C. Verma</strong> and the IIT Kanpur community.",
         heroBtnWorkbench: " Explore Physics Lab ↓",
         heroBtnNaest: " NAEST 2025 →",
@@ -3157,7 +3322,7 @@
         joinText: "स्वयंसेवकों, शिक्षकों व प्रायोगिक विज्ञान प्रेमियों के समुदाय से जुड़ें",
         joinUsLink: "जुड़ें",
         heroBadge: "आईआईटी कानपुर समुदाय द्वारा संचालित शैक्षिक व सामाजिक पहल • स्थापना 2001",
-        heroTitle: "हाथों से सीखें विज्ञान • <span class=\"hero-title-highlight\">प्रायोगिक भौतिकी और अनुसंधान</span>",
+        heroTitle: "हाथों से सीखें विज्ञान • <span id=\"heroMorphPhrase\" class=\"hero-title-highlight\">तरंग व्यतिकरण व प्रयोग</span>",
         heroSubtitle: "शिक्षा, संस्कार और स्वावलंबन के माध्यम से ग्रामीण व आर्थिक रूप से कमजोर बच्चों में विज्ञान के प्रति रुचि और आत्मविश्वास जगाना। <strong>प्रो. एच. सी. वर्मा</strong> व आईआईटी कानपुर समुदाय के मार्गदर्शन में।",
         heroBtnWorkbench: " प्रायोगिक सिमुलेटर देखें ↓",
         heroBtnNaest: " NAEST 2025 प्रतियोगिता →",
@@ -3216,6 +3381,9 @@
         if (dict[key]) el.innerHTML = dict[key];
       });
       document.documentElement.lang = lang;
+      if (typeof window.syncHeroModelLanguage === 'function') {
+        window.syncHeroModelLanguage(lang);
+      }
     }
 
     // B. Interactive Physics Workbench Simulation Engine
@@ -3705,6 +3873,422 @@
     } else {
       routeJoinButtons();
     }
+  })();
+  </script>
+  <!-- Auto-Cycling Interactive Physics Hero Models Engine -->
+  <script>
+  (function() {
+    const heroSection = document.getElementById('heroFullscreen');
+    const canvas = document.getElementById('heroPhysicsCanvas');
+    if (!heroSection || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const counterEl = document.getElementById('heroModelCounter');
+    const labelEl = document.getElementById('heroModelLabel');
+    const stageColEl = document.getElementById('heroStageCol');
+    const dotBtns = Array.from(document.querySelectorAll('.hero-model-dot-btn'));
+
+    const models = [
+      {
+        key: 'wave',
+        enLabel: 'Wave Oscilloscope & Superposition',
+        hiLabel: 'तरंग दोलन व अध्यारोपण मॉडल',
+        enPhrase: 'THROUGH WAVE SUPERPOSITION',
+        hiPhrase: 'तरंग व्यतिकरण व प्रयोग'
+      },
+      {
+        key: 'faraday',
+        enLabel: 'Faraday Induction (∇×E = -∂B/∂t)',
+        hiLabel: 'फैराडे विद्युतचुंबकीय प्रेरण',
+        enPhrase: 'THROUGH ELECTROMAGNETIC INDUCTION',
+        hiPhrase: 'फैराडे विद्युतचुंबकीय प्रेरण'
+      },
+      {
+        key: 'pendulum',
+        enLabel: 'Coupled Pendulum Wave',
+        hiLabel: 'युग्मित लोलक तरंग प्रयोग',
+        enPhrase: 'THROUGH HARMONIC PENDULUM WAVES',
+        hiPhrase: 'युग्मित लोलक तरंग गति'
+      },
+      {
+        key: 'orbital',
+        enLabel: 'Atomic Orbitals & Optics Field',
+        hiLabel: 'परमाणु कक्षक व प्रकाशिकी',
+        enPhrase: 'THROUGH ATOMIC & OPTICAL PHYSICS',
+        hiPhrase: 'परमाणु कक्षक व प्रकाशिकी'
+      }
+    ];
+
+    let currentIdx = 0;
+    let nextIdx = 0;
+    let modelAlpha = 1;
+    let transitionPhase = 'idle'; // 'idle' | 'out' | 'in'
+    let t = 0;
+    let lastSwitchTime = performance.now();
+    const CYCLE_MS = 5500;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mouse = { x: -999, y: -999, active: false };
+
+    function updateBadgeUI(idx) {
+      const lang = document.documentElement.lang === 'hi' ? 'hi' : 'en';
+      const m = models[idx];
+      if (counterEl) {
+        counterEl.textContent = (lang === 'hi' ? 'सजीव मॉडल ' : 'LIVE MODEL ') + (idx + 1) + ' / ' + models.length;
+      }
+      if (labelEl) {
+        labelEl.textContent = lang === 'hi' ? m.hiLabel : m.enLabel;
+      }
+      dotBtns.forEach((btn, i) => btn.classList.toggle('active', i === idx));
+
+      const phraseEl = document.getElementById('heroMorphPhrase');
+      if (phraseEl) {
+        phraseEl.classList.add('is-switching');
+        setTimeout(() => {
+          const curEl = document.getElementById('heroMorphPhrase');
+          if (curEl) {
+            curEl.textContent = lang === 'hi' ? m.hiPhrase : m.enPhrase;
+            curEl.classList.remove('is-switching');
+          }
+        }, 220);
+      }
+    }
+
+    window.syncHeroModelLanguage = function() {
+      updateBadgeUI(currentIdx);
+    };
+
+    function switchToModel(idx) {
+      if (idx === currentIdx && transitionPhase === 'idle') return;
+      nextIdx = idx % models.length;
+      transitionPhase = 'out';
+      lastSwitchTime = performance.now();
+    }
+
+    dotBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.modelIdx, 10);
+        if (!isNaN(idx)) switchToModel(idx);
+      });
+    });
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = heroSection.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const r = heroSection.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      mouse.active = true;
+    });
+    heroSection.addEventListener('mouseleave', () => {
+      mouse.active = false;
+    });
+
+    function getStageBounds(w, h) {
+      if (stageColEl) {
+        const heroRect = heroSection.getBoundingClientRect();
+        const colRect = stageColEl.getBoundingClientRect();
+        const colCenterX = colRect.left - heroRect.left + colRect.width / 2;
+        const badgeHeight = 68;
+        const availableH = Math.max(colRect.height - badgeHeight, 150);
+        const colCenterY = colRect.top - heroRect.top + availableH / 2;
+        const span = Math.min(Math.max(colRect.width * 0.92, 240), 480);
+        return {
+          left: colCenterX - span / 2,
+          right: colCenterX + span / 2,
+          cx: colCenterX,
+          cy: colCenterY,
+          scale: Math.min(Math.max(span / 390, 0.68), 1.15)
+        };
+      }
+      return {
+        left: w * 0.56,
+        right: w * 0.96,
+        cx: w * 0.76,
+        cy: h * 0.42,
+        scale: Math.min(w / 1200, 1.15)
+      };
+    }
+
+    function drawAmbientGridPulses(w, h) {
+      const cell = 48;
+      for (let i = 0; i < 6; i++) {
+        const col = Math.floor(((i * 7 + Math.floor(t * 0.35 + i)) % Math.max(Math.floor(w / cell), 4)));
+        const row = Math.floor(((i * 5 + Math.floor(t * 0.22 + i * 2)) % Math.max(Math.floor(h / cell), 4)));
+        const pulse = 0.03 + 0.045 * Math.sin(t * 1.8 + i * 1.3);
+        ctx.fillStyle = i % 2 === 0 ? `rgba(0, 229, 255, ${pulse})` : `rgba(254, 240, 138, ${pulse * 0.85})`;
+        ctx.fillRect(col * cell, row * cell, cell, cell);
+      }
+    }
+
+    function drawWaveModel(w, h) {
+      const b = getStageBounds(w, h);
+      const span = b.right - b.left;
+
+      // Blueprint Oscilloscope Axes
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.36)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(b.left, b.cy);
+      ctx.lineTo(b.right, b.cy);
+      ctx.moveTo(b.cx, b.cy - 110 * b.scale);
+      ctx.lineTo(b.cx, b.cy + 110 * b.scale);
+      ctx.stroke();
+
+      // Three overlapping dotted harmonic interference waves
+      const waves = [
+        { amp: 66 * b.scale, freq: 0.030, speed: 2.1, mod: 0.012, color: '#00E5FF', r: 2.3 },
+        { amp: 48 * b.scale, freq: 0.046, speed: -1.5, mod: 0.016, color: '#FEF08A', r: 2.0 },
+        { amp: 34 * b.scale, freq: 0.021, speed: 1.15, mod: 0.009, color: '#FB923C', r: 1.9 }
+      ];
+
+      waves.forEach((wv, idx) => {
+        for (let x = b.left; x <= b.right; x += 3.5) {
+          const u = (x - b.left) / span;
+          const env = Math.sin(u * Math.PI);
+          let boost = 0;
+          if (mouse.active) {
+            const dx = Math.abs(mouse.x - x);
+            if (dx < 95) boost = (1 - dx / 95) * 24 * Math.sin(t * 6);
+          }
+          const y = b.cy + (Math.sin(x * wv.freq - t * wv.speed + idx) * 0.65 +
+                    Math.sin(x * wv.mod + t * 1.4) * 0.45) * (wv.amp + boost) * (0.3 + 0.7 * env);
+
+          ctx.fillStyle = wv.color;
+          ctx.globalAlpha = modelAlpha * (0.72 + 0.28 * env);
+          ctx.beginPath();
+          ctx.arc(x, y, wv.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Glowing harmonic node markers along axis
+      ctx.globalAlpha = modelAlpha;
+      for (let i = 1; i <= 5; i++) {
+        const nx = b.left + (span * i) / 6;
+        const pulse = 4 + 1.8 * Math.sin(t * 3.2 + i);
+        ctx.fillStyle = '#FEF08A';
+        ctx.beginPath();
+        ctx.arc(nx, b.cy, pulse, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawFaradayModel(w, h) {
+      const b = getStageBounds(w, h);
+      const s = b.scale;
+      const osc = Math.sin(t * 1.8) * 42 * s;
+
+      // Magnetic Flux Loops (Cyan dashed lines)
+      for (let k = 1; k <= 4; k++) {
+        const rx = (48 + k * 30) * s;
+        const ry = (28 + k * 24) * s;
+        ctx.strokeStyle = `rgba(0, 229, 255, ${0.65 - k * 0.1})`;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.lineDashOffset = -t * 34;
+        ctx.beginPath();
+        ctx.ellipse(b.cx + osc * 0.35, b.cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Solenoid Copper Coil Rings & Induced Charges
+      for (let i = -3; i <= 3; i++) {
+        const rx = b.cx - 48 * s + i * 13 * s;
+        ctx.strokeStyle = i % 2 === 0 ? '#FEF08A' : '#FB923C';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(rx, b.cy, 12 * s, 54 * s, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const ang = t * 4.2 + i * 0.65;
+        const ex = rx + Math.cos(ang) * 12 * s;
+        const ey = b.cy + Math.sin(ang) * 54 * s;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(ex, ey, 3.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Moving Bar Magnet (N/S)
+      const mx = b.cx + 38 * s + osc;
+      const mw = 28 * s;
+      const mh = 15 * s;
+      ctx.fillStyle = '#EA580C';
+      ctx.fillRect(mx - mw, b.cy - mh, mw, mh * 2);
+      ctx.fillStyle = '#0284C7';
+      ctx.fillRect(mx, b.cy - mh, mw, mh * 2);
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(mx - mw, b.cy - mh, mw * 2, mh * 2);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `bold ${Math.round(12 * s)}px Plus Jakarta Sans, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('N', mx - mw / 2, b.cy);
+      ctx.fillText('S', mx + mw / 2, b.cy);
+
+      ctx.fillStyle = '#FEF08A';
+      ctx.font = `700 ${Math.round(14 * s)}px monospace`;
+      ctx.fillText('∇ × E = -∂B/∂t', b.cx, b.cy + 115 * s);
+    }
+
+    function drawPendulumModel(w, h) {
+      const b = getStageBounds(w, h);
+      const s = b.scale;
+      const topY = b.cy - 108 * s;
+      const leftX = b.cx - 145 * s;
+      const rightX = b.cx + 145 * s;
+      const count = 12;
+
+      // Support Bar
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(leftX - 14, topY);
+      ctx.lineTo(rightX + 14, topY);
+      ctx.stroke();
+
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        const anchorX = leftX + (i / (count - 1)) * (rightX - leftX);
+        const len = (115 + i * 10.5) * s;
+        const freq = 1.35 + i * 0.14;
+        const angle = 0.42 * Math.sin(t * freq);
+        const bx = anchorX + Math.sin(angle) * len;
+        const by = topY + Math.cos(angle) * len;
+        pts.push({ x: bx, y: by });
+
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.36)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(anchorX, topY);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+      }
+
+      // Harmonic Wave Curve connecting the bobs
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.72)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.stroke();
+
+      // Luminous Pendulum Bobs
+      pts.forEach((p, i) => {
+        ctx.fillStyle = i % 3 === 0 ? '#EA580C' : (i % 2 === 0 ? '#FEF08A' : '#00E5FF');
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 8 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      });
+    }
+
+    function drawOrbitalModel(w, h) {
+      const b = getStageBounds(w, h);
+      const s = b.scale;
+
+      // Glowing Saffron-Gold Atomic Nucleus
+      const grad = ctx.createRadialGradient(b.cx, b.cy, 2, b.cx, b.cy, 34 * s);
+      grad.addColorStop(0, '#FEF08A');
+      grad.addColorStop(0.45, '#EA580C');
+      grad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(b.cx, b.cy, 34 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      const orbits = [
+        { rx: 135 * s, ry: 42 * s, tilt: -0.45 + t * 0.08, speed: 2.0, color: '#00E5FF' },
+        { rx: 135 * s, ry: 42 * s, tilt: 0.60 + t * 0.08, speed: -2.4, color: '#FEF08A' },
+        { rx: 135 * s, ry: 42 * s, tilt: 1.65 + t * 0.08, speed: 1.7, color: '#FFFFFF' }
+      ];
+
+      orbits.forEach((o, idx) => {
+        ctx.save();
+        ctx.translate(b.cx, b.cy);
+        ctx.rotate(o.tilt);
+
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.38)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Electron + Motion Trail
+        for (let tr = 0; tr < 7; tr++) {
+          const ang = t * o.speed + idx * 2.1 - tr * 0.13 * Math.sign(o.speed);
+          const ex = Math.cos(ang) * o.rx;
+          const ey = Math.sin(ang) * o.ry;
+          ctx.fillStyle = o.color;
+          ctx.globalAlpha = modelAlpha * (1 - tr * 0.13);
+          ctx.beginPath();
+          ctx.arc(ex, ey, Math.max(2, (6 - tr * 0.65) * s), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+    }
+
+    function renderFrame(now) {
+      const rect = heroSection.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      drawAmbientGridPulses(rect.width, rect.height);
+
+      if (!reducedMotion) {
+        t += 0.016;
+
+        // Automatic cycle one by one repeatedly
+        if (transitionPhase === 'idle' && now - lastSwitchTime >= CYCLE_MS) {
+          switchToModel((currentIdx + 1) % models.length);
+        }
+
+        if (transitionPhase === 'out') {
+          modelAlpha -= 0.05;
+          if (modelAlpha <= 0) {
+            modelAlpha = 0;
+            currentIdx = nextIdx;
+            updateBadgeUI(currentIdx);
+            transitionPhase = 'in';
+          }
+        } else if (transitionPhase === 'in') {
+          modelAlpha += 0.05;
+          if (modelAlpha >= 1) {
+            modelAlpha = 1;
+            transitionPhase = 'idle';
+            lastSwitchTime = now;
+          }
+        }
+      }
+
+      ctx.save();
+      ctx.globalAlpha = modelAlpha;
+      const key = models[currentIdx].key;
+      if (key === 'wave') drawWaveModel(rect.width, rect.height);
+      else if (key === 'faraday') drawFaradayModel(rect.width, rect.height);
+      else if (key === 'pendulum') drawPendulumModel(rect.width, rect.height);
+      else if (key === 'orbital') drawOrbitalModel(rect.width, rect.height);
+      ctx.restore();
+
+      if (!reducedMotion) {
+        requestAnimationFrame(renderFrame);
+      }
+    }
+
+    updateBadgeUI(0);
+    requestAnimationFrame(renderFrame);
   })();
   </script>
 </body>
