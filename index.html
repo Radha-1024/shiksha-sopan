@@ -416,7 +416,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1200px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -426,9 +426,9 @@
     .hero-split-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: 1.22fr 0.78fr;
+      grid-template-columns: 1.06fr 0.94fr;
       align-items: center;
-      gap: 2rem;
+      gap: 1.75rem;
       text-align: left;
       margin-bottom: 2.25rem;
     }
@@ -441,7 +441,7 @@
 
     .hero-stage-col {
       position: relative;
-      min-height: 320px;
+      min-height: 430px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -763,7 +763,7 @@
         justify-content: center;
       }
       .hero-stage-col {
-        min-height: 270px;
+        min-height: 320px;
         align-items: center;
         justify-content: flex-end;
       }
@@ -3996,24 +3996,25 @@
         const heroRect = heroSection.getBoundingClientRect();
         const colRect = stageColEl.getBoundingClientRect();
         const colCenterX = colRect.left - heroRect.left + colRect.width / 2;
-        const badgeHeight = 68;
-        const availableH = Math.max(colRect.height - badgeHeight, 150);
+        const badgeHeight = 72;
+        const availableH = Math.max(colRect.height - badgeHeight, 220);
         const colCenterY = colRect.top - heroRect.top + availableH / 2;
-        const span = Math.min(Math.max(colRect.width * 0.92, 240), 480);
+        const span = Math.min(Math.max(colRect.width * 0.98, 280), 580);
+        const scale = Math.min(Math.max(span / 335, 0.84), availableH / 255, 1.42);
         return {
           left: colCenterX - span / 2,
           right: colCenterX + span / 2,
           cx: colCenterX,
           cy: colCenterY,
-          scale: Math.min(Math.max(span / 390, 0.68), 1.15)
+          scale: scale
         };
       }
       return {
-        left: w * 0.56,
-        right: w * 0.96,
-        cx: w * 0.76,
+        left: w * 0.52,
+        right: w * 0.97,
+        cx: w * 0.745,
         cy: h * 0.42,
-        scale: Math.min(w / 1200, 1.15)
+        scale: Math.min(w / 950, 1.38)
       };
     }
 
@@ -4042,27 +4043,27 @@
       ctx.lineTo(b.cx, b.cy + 110 * b.scale);
       ctx.stroke();
 
-      // Three overlapping dotted harmonic interference waves
+      // Three overlapping dotted harmonic interference waves (bold luminous presence)
       const waves = [
-        { amp: 66 * b.scale, freq: 0.030, speed: 2.1, mod: 0.012, color: '#00E5FF', r: 2.3 },
-        { amp: 48 * b.scale, freq: 0.046, speed: -1.5, mod: 0.016, color: '#FEF08A', r: 2.0 },
-        { amp: 34 * b.scale, freq: 0.021, speed: 1.15, mod: 0.009, color: '#FB923C', r: 1.9 }
+        { amp: 84 * b.scale, freq: 0.027, speed: 2.15, mod: 0.011, color: '#00E5FF', r: 2.85 },
+        { amp: 60 * b.scale, freq: 0.042, speed: -1.55, mod: 0.015, color: '#FEF08A', r: 2.5 },
+        { amp: 42 * b.scale, freq: 0.019, speed: 1.2, mod: 0.0085, color: '#FB923C', r: 2.35 }
       ];
 
       waves.forEach((wv, idx) => {
-        for (let x = b.left; x <= b.right; x += 3.5) {
+        for (let x = b.left; x <= b.right; x += 3.6) {
           const u = (x - b.left) / span;
           const env = Math.sin(u * Math.PI);
           let boost = 0;
           if (mouse.active) {
             const dx = Math.abs(mouse.x - x);
-            if (dx < 95) boost = (1 - dx / 95) * 24 * Math.sin(t * 6);
+            if (dx < 110) boost = (1 - dx / 110) * 28 * Math.sin(t * 6);
           }
           const y = b.cy + (Math.sin(x * wv.freq - t * wv.speed + idx) * 0.65 +
-                    Math.sin(x * wv.mod + t * 1.4) * 0.45) * (wv.amp + boost) * (0.3 + 0.7 * env);
+                    Math.sin(x * wv.mod + t * 1.4) * 0.45) * (wv.amp + boost) * (0.34 + 0.66 * env);
 
           ctx.fillStyle = wv.color;
-          ctx.globalAlpha = modelAlpha * (0.72 + 0.28 * env);
+          ctx.globalAlpha = modelAlpha * (0.78 + 0.22 * env);
           ctx.beginPath();
           ctx.arc(x, y, wv.r, 0, Math.PI * 2);
           ctx.fill();
@@ -4073,7 +4074,7 @@
       ctx.globalAlpha = modelAlpha;
       for (let i = 1; i <= 5; i++) {
         const nx = b.left + (span * i) / 6;
-        const pulse = 4 + 1.8 * Math.sin(t * 3.2 + i);
+        const pulse = 5 + 2.2 * Math.sin(t * 3.2 + i);
         ctx.fillStyle = '#FEF08A';
         ctx.beginPath();
         ctx.arc(nx, b.cy, pulse, 0, Math.PI * 2);
@@ -4084,16 +4085,16 @@
     function drawFaradayModel(w, h) {
       const b = getStageBounds(w, h);
       const s = b.scale;
-      const osc = Math.sin(t * 1.8) * 42 * s;
+      const osc = Math.sin(t * 1.8) * 48 * s;
 
       // Magnetic Flux Loops (Cyan dashed lines)
       for (let k = 1; k <= 4; k++) {
-        const rx = (48 + k * 30) * s;
-        const ry = (28 + k * 24) * s;
-        ctx.strokeStyle = `rgba(0, 229, 255, ${0.65 - k * 0.1})`;
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 6]);
-        ctx.lineDashOffset = -t * 34;
+        const rx = (56 + k * 34) * s;
+        const ry = (32 + k * 27) * s;
+        ctx.strokeStyle = `rgba(0, 229, 255, ${0.74 - k * 0.1})`;
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([7, 6]);
+        ctx.lineDashOffset = -t * 38;
         ctx.beginPath();
         ctx.ellipse(b.cx + osc * 0.35, b.cy, rx, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
@@ -4102,74 +4103,74 @@
 
       // Solenoid Copper Coil Rings & Induced Charges
       for (let i = -3; i <= 3; i++) {
-        const rx = b.cx - 48 * s + i * 13 * s;
+        const rx = b.cx - 56 * s + i * 15 * s;
         ctx.strokeStyle = i % 2 === 0 ? '#FEF08A' : '#FB923C';
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 3.2;
         ctx.beginPath();
-        ctx.ellipse(rx, b.cy, 12 * s, 54 * s, 0, 0, Math.PI * 2);
+        ctx.ellipse(rx, b.cy, 14 * s, 62 * s, 0, 0, Math.PI * 2);
         ctx.stroke();
 
         const ang = t * 4.2 + i * 0.65;
-        const ex = rx + Math.cos(ang) * 12 * s;
-        const ey = b.cy + Math.sin(ang) * 54 * s;
+        const ex = rx + Math.cos(ang) * 14 * s;
+        const ey = b.cy + Math.sin(ang) * 62 * s;
         ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
-        ctx.arc(ex, ey, 3.3, 0, Math.PI * 2);
+        ctx.arc(ex, ey, 4, 0, Math.PI * 2);
         ctx.fill();
       }
 
       // Moving Bar Magnet (N/S)
-      const mx = b.cx + 38 * s + osc;
-      const mw = 28 * s;
-      const mh = 15 * s;
+      const mx = b.cx + 44 * s + osc;
+      const mw = 32 * s;
+      const mh = 18 * s;
       ctx.fillStyle = '#EA580C';
       ctx.fillRect(mx - mw, b.cy - mh, mw, mh * 2);
       ctx.fillStyle = '#0284C7';
       ctx.fillRect(mx, b.cy - mh, mw, mh * 2);
       ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 2;
       ctx.strokeRect(mx - mw, b.cy - mh, mw * 2, mh * 2);
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = `bold ${Math.round(12 * s)}px Plus Jakarta Sans, sans-serif`;
+      ctx.font = `bold ${Math.round(13 * s)}px Plus Jakarta Sans, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('N', mx - mw / 2, b.cy);
       ctx.fillText('S', mx + mw / 2, b.cy);
 
       ctx.fillStyle = '#FEF08A';
-      ctx.font = `700 ${Math.round(14 * s)}px monospace`;
-      ctx.fillText('∇ × E = -∂B/∂t', b.cx, b.cy + 115 * s);
+      ctx.font = `700 ${Math.round(15 * s)}px monospace`;
+      ctx.fillText('∇ × E = -∂B/∂t', b.cx, b.cy + 116 * s);
     }
 
     function drawPendulumModel(w, h) {
       const b = getStageBounds(w, h);
       const s = b.scale;
-      const topY = b.cy - 108 * s;
-      const leftX = b.cx - 145 * s;
-      const rightX = b.cx + 145 * s;
-      const count = 12;
+      const topY = b.cy - 114 * s;
+      const leftX = b.cx - 165 * s;
+      const rightX = b.cx + 165 * s;
+      const count = 13;
 
       // Support Bar
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
+      ctx.lineWidth = 2.8;
       ctx.beginPath();
-      ctx.moveTo(leftX - 14, topY);
-      ctx.lineTo(rightX + 14, topY);
+      ctx.moveTo(leftX - 16, topY);
+      ctx.lineTo(rightX + 16, topY);
       ctx.stroke();
 
       const pts = [];
       for (let i = 0; i < count; i++) {
         const anchorX = leftX + (i / (count - 1)) * (rightX - leftX);
-        const len = (115 + i * 10.5) * s;
+        const len = (118 + i * 9.5) * s;
         const freq = 1.35 + i * 0.14;
-        const angle = 0.42 * Math.sin(t * freq);
+        const angle = 0.44 * Math.sin(t * freq);
         const bx = anchorX + Math.sin(angle) * len;
         const by = topY + Math.cos(angle) * len;
         pts.push({ x: bx, y: by });
 
-        ctx.strokeStyle = 'rgba(224, 242, 254, 0.36)';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.42)';
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.moveTo(anchorX, topY);
         ctx.lineTo(bx, by);
@@ -4177,8 +4178,8 @@
       }
 
       // Harmonic Wave Curve connecting the bobs
-      ctx.strokeStyle = 'rgba(0, 229, 255, 0.72)';
-      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.8)';
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
       pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
       ctx.stroke();
@@ -4187,10 +4188,10 @@
       pts.forEach((p, i) => {
         ctx.fillStyle = i % 3 === 0 ? '#EA580C' : (i % 2 === 0 ? '#FEF08A' : '#00E5FF');
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 8 * s, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 9.2 * s, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
       });
     }
@@ -4200,19 +4201,19 @@
       const s = b.scale;
 
       // Glowing Saffron-Gold Atomic Nucleus
-      const grad = ctx.createRadialGradient(b.cx, b.cy, 2, b.cx, b.cy, 34 * s);
+      const grad = ctx.createRadialGradient(b.cx, b.cy, 2, b.cx, b.cy, 42 * s);
       grad.addColorStop(0, '#FEF08A');
       grad.addColorStop(0.45, '#EA580C');
       grad.addColorStop(1, 'rgba(234, 88, 12, 0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(b.cx, b.cy, 34 * s, 0, Math.PI * 2);
+      ctx.arc(b.cx, b.cy, 42 * s, 0, Math.PI * 2);
       ctx.fill();
 
       const orbits = [
-        { rx: 135 * s, ry: 42 * s, tilt: -0.45 + t * 0.08, speed: 2.0, color: '#00E5FF' },
-        { rx: 135 * s, ry: 42 * s, tilt: 0.60 + t * 0.08, speed: -2.4, color: '#FEF08A' },
-        { rx: 135 * s, ry: 42 * s, tilt: 1.65 + t * 0.08, speed: 1.7, color: '#FFFFFF' }
+        { rx: 148 * s, ry: 48 * s, tilt: -0.45 + t * 0.08, speed: 2.0, color: '#00E5FF' },
+        { rx: 148 * s, ry: 48 * s, tilt: 0.60 + t * 0.08, speed: -2.4, color: '#FEF08A' },
+        { rx: 148 * s, ry: 48 * s, tilt: 1.65 + t * 0.08, speed: 1.7, color: '#FFFFFF' }
       ];
 
       orbits.forEach((o, idx) => {
@@ -4220,8 +4221,8 @@
         ctx.translate(b.cx, b.cy);
         ctx.rotate(o.tilt);
 
-        ctx.strokeStyle = 'rgba(224, 242, 254, 0.38)';
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.44)';
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2);
         ctx.stroke();
@@ -4234,7 +4235,7 @@
           ctx.fillStyle = o.color;
           ctx.globalAlpha = modelAlpha * (1 - tr * 0.13);
           ctx.beginPath();
-          ctx.arc(ex, ey, Math.max(2, (6 - tr * 0.65) * s), 0, Math.PI * 2);
+          ctx.arc(ex, ey, Math.max(2.4, (7.2 - tr * 0.72) * s), 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
